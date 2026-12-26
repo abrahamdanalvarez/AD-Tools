@@ -45,7 +45,29 @@ React, TypeScript, Vite, Tailwind, shadcn/ui, Lucide, WASM, Web Workers, WebGPU,
 
 - `AGENTS.md` (shared rules) and `CLAUDE.md` (imports it) are tracked so any machine or agent gets the same context. Keep project knowledge in them or in `docs/`, never only in a tool's private memory.
 - Other AI and agent tooling (`.claude/`, `vault/`, `.mcp.json`, `graphify-out/`, …) is excluded via `.git/info/exclude`. Never stage it.
-- Commit messages: a plain, human sentence-case subject, with no `feat:`/`chore:` prefixes and no AI trailers. After every change, give a summary plus a ready-to-paste message. Commit only when asked.
+- Commit messages: a plain, human sentence-case subject, with no `feat:`/`chore:` prefixes and no AI trailers. Commit only when asked.
+
+## SOP: change summary (every update)
+
+After every update or change, end the reply with a change summary inside one fenced `markdown` code block, so it can be copied as is. Use this shape:
+
+~~~markdown
+## <Short title of the update>
+
+**What changed**
+- <file or area>: <what changed>
+
+**Why**
+<one or two sentences>
+
+**Checks**
+- <command run and its real result, or "Not run">
+
+**Commit message**
+<plain sentence-case subject>
+~~~
+
+Cover only tracked files. Report real check results only; say "Not run" when nothing was run.
 
 ## Docs map
 
